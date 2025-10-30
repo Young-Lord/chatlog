@@ -10,7 +10,7 @@ env:
 
 jobs:
   release:
-    name: Release Binary and Docker
+    name: Release Binary
     runs-on: ubuntu-latest
     container:
       image: goreleaser/goreleaser-cross:v1.24
@@ -38,19 +38,6 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
-
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Run GoReleaser
         run: goreleaser release --clean
